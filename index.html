@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Maestro Premiere Album</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* VOICE: a concert-hall program, formal and warm, for parents on their phones
+   IDEA: the printed program's track listing, made playable
+   PICTURE: a gold staff of four notes over navy, then four numbered pieces with play buttons
+   COLOUR and TYPE: navy, ivory, antique gold, same as the printed program; Cormorant Garamond + Lora
+   LAYOUT: one narrow column, cover band, then the program list */
+:root{color-scheme:light dark;
+ --bg:light-dark(#FBF7EE,#0F1A2E);--ink:light-dark(#152845,#EDE3CC);--muted:light-dark(#5A6478,#B9B09A);
+ --card:light-dark(#FFFDF8,#16233B);--line:light-dark(#E3D6B5,#2D3B57);--navy:#152845;--gold:light-dark(#9C7A3C,#D2B06A);--goldbright:#D2B06A}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Lora',Georgia,serif;overflow-x:clip}
+h1,h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;text-wrap:balance}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.cover{background:var(--navy);color:#EDE3CC;text-align:center;padding:36px max(16px,5vw) 40px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.cover svg{width:min(260px,70vw);height:auto}
+.cover .pre{font-size:15px;letter-spacing:.04em;color:#D9CDB2}
+.cover h1{margin:0;font-size:clamp(40px,10vw,56px);line-height:1.05;color:var(--goldbright)}
+.cover .sub{font:600 22px 'Cormorant Garamond',serif}
+.cover .date{font-size:15px;color:#D9CDB2}
+</style>
+<header class="cover">
+  <svg viewBox="0 0 260 120" aria-hidden="true">
+    <g stroke="#D2B06A" stroke-opacity=".55" stroke-width="1.5"><line x1="0" x2="260" y1="40" y2="40"/><line x1="0" x2="260" y1="54" y2="54"/><line x1="0" x2="260" y1="68" y2="68"/><line x1="0" x2="260" y1="82" y2="82"/><line x1="0" x2="260" y1="96" y2="96"/></g>
+    <g fill="#D2B06A" stroke="#D2B06A" stroke-width="3">
+      <ellipse cx="44" cy="89" rx="9" ry="7" transform="rotate(-20 44 89)"/><line x1="52" x2="52" y1="87" y2="38"/>
+      <ellipse cx="102" cy="75" rx="9" ry="7" transform="rotate(-20 102 75)"/><line x1="110" x2="110" y1="73" y2="24"/>
+      <ellipse cx="160" cy="61" rx="9" ry="7" transform="rotate(-20 160 61)"/><line x1="168" x2="168" y1="59" y2="12"/>
+      <ellipse cx="218" cy="47" rx="9" ry="7" transform="rotate(-20 218 47)"/><line x1="226" x2="226" y1="45" y2="4"/>
+    </g>
+  </svg>
+  <div class="pre">Alpha School East Bay presents</div>
+  <h1>AI Maestro</h1>
+  <div class="sub">The Premiere Album</div>
+  <div class="date">December 17, 2026 · Benjamin · Ethan · Elah · Simone</div>
+</header>
+
+<style>
+main{max-width:680px;margin:0 auto;padding:28px max(16px,4vw) 48px;display:flex;flex-direction:column;gap:18px}
+.intro{margin:0;color:var(--muted);font-size:16px}
+.piece{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.top{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:center}
+.play{width:56px;height:56px;border-radius:50%;border:0;cursor:pointer;background:var(--navy);color:var(--goldbright);font-size:20px;display:grid;place-items:center}
+.num{font:700 15px 'Cormorant Garamond',serif;color:var(--gold);letter-spacing:.06em}
+.piece h2{margin:0;font-size:26px;line-height:1.1}
+.by{font-size:15px;color:var(--muted)}
+.bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden;cursor:pointer}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+.mv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.mv button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:8px 4px;min-height:44px;cursor:pointer;font:400 13px 'Lora',serif;line-height:1.25}
+.mv button.on{background:var(--navy);color:#EDE3CC;border-color:var(--navy)}
+.mv b{display:block;font:700 15px 'Cormorant Garamond',serif}
+footer{text-align:center;font-size:14px;color:var(--muted);padding-bottom:24px}
+@media(max-width:420px){.mv button{font-size:12px}}
+</style>
+<main>
+  <p class="intro">Each composer wrote a story about a character who gets stuck and finds a new way forward, then chose the music for every part of it. Press play to hear a whole soundtrack, or tap a movement to jump to it.</p>
+  <div id="list"></div>
+</main>
+<footer>AI Maestro: Story to Symphony · Alpha School East Bay · Music made with Suno</footer>
+
+<script>
+{
+const P=[
+ {k:"benjamin",n:"I",t:"The Chocolate King",by:"Benjamin, 2nd grade"},
+ {k:"ethan",n:"II",t:"The Strawberry Lemonade Prince VS The Grape Juice Monsters",by:"Ethan, 3rd grade"},
+ {k:"elah",n:"III",t:"The Baker's Shift",by:"Elah, 2nd grade"},
+ {k:"simone",n:"IV",t:"Minty is Determined",by:"Simone, 3rd grade"}];
+const M=[["setup","Setup"],["tension","Tension"],["turn","Turn"],["resolution","Resolution"]];
+const list=document.getElementById("list");list.style.cssText="display:flex;flex-direction:column;gap:18px";
+const a=new Audio();a.preload="none";
+let cur=-1,mv=0;
+P.forEach((p,i)=>{
+  const el=document.createElement("section");el.className="piece";
+  el.innerHTML=`<div class="top"><button class="play" type="button" aria-label="Play">&#9654;</button><div><div class="num"></div><h2></h2><div class="by"></div></div></div><div class="bar"><i></i></div><div class="mv"></div>`;
+  el.querySelector(".num").textContent="Piece "+p.n;
+  el.querySelector("h2").textContent=p.t;
+  el.querySelector(".by").textContent=p.by;
+  const mvb=el.querySelector(".mv");
+  M.forEach((m,j)=>{const b=document.createElement("button");b.type="button";b.innerHTML=`<b>${["I","II","III","IV"][j]}</b>`;b.append(m[1]);b.addEventListener("click",()=>start(i,j));mvb.appendChild(b);});
+  el.querySelector(".play").addEventListener("click",()=>{if(cur===i){a.paused?a.play().catch(()=>{}):a.pause();}else start(i,0);});
+  el.querySelector(".bar").addEventListener("click",e=>{if(cur!==i||!a.duration)return;const r=e.currentTarget.getBoundingClientRect();a.currentTime=(e.clientX-r.left)/r.width*a.duration;});
+  list.appendChild(el);
+});
+const cards=()=>list.querySelectorAll(".piece");
+function start(i,j){cur=i;mv=j;a.src=`audio/${P[i].k}-${j+1}-${M[j][0]}.mp3`;a.play().catch(()=>{});paint();}
+function paint(){cards().forEach((c,i)=>{const on=i===cur,pl=on&&!a.paused;const b=c.querySelector(".play");b.innerHTML=pl?"&#10074;&#10074;":"&#9654;";b.setAttribute("aria-label",pl?"Pause":"Play");c.querySelectorAll(".mv button").forEach((x,j)=>x.classList.toggle("on",on&&j===mv));if(!on)c.querySelector(".bar i").style.width="0";});}
+a.addEventListener("play",paint);a.addEventListener("pause",paint);
+a.addEventListener("timeupdate",()=>{if(cur<0||!a.duration)return;cards()[cur].querySelector(".bar i").style.width=(a.currentTime/a.duration*100)+"%";});
+a.addEventListener("ended",()=>{if(mv<3)start(cur,mv+1);else{cur=-1;paint();}});
+}
+</script>
+</body>
+</html>
